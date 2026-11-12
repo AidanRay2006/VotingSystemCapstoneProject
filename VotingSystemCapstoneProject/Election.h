@@ -1,0 +1,61 @@
+#pragma once
+#include <string>
+#include <vector>
+#include <unordered_map>
+#include <chrono>
+#include "Candidate.h"
+using namespace std;
+using namespace std::chrono;
+
+class Election {
+	private:
+		//represents and issue that will be voted on
+		struct issue {
+			//what the issue is called
+			string name;
+
+			//the candidates that are running for the issue
+			vector<Candidate> candidates;
+		};
+
+		//name of the election
+		string name;
+		//a list of the issues that will be voted on
+		vector<issue> issues;
+		//this is a hash table of voter IDs that can vote in this election
+		vector<unsigned int> voters;
+		//the time that the election will open
+		time_point<system_clock> electionOpen;
+		//the time that the election will close
+		time_point<system_clock> electionClose;
+
+	public:
+		//getters
+		const string& getName() const;
+		const issue& getIssue(int issueID) const;
+		int getVoter(int voterID);
+		time_point<system_clock>& getElectionOpen();
+		time_point<system_clock>& getElectionClose();
+
+		//setters
+		void setName(string name);
+		void setElectionOpen(time_point<system_clock>& openTime);
+		void setElectionClose(time_point<system_clock>& closeTime);
+
+		//add an issue to the election
+		void addIssue(issue& issue);
+		//add a voter that can participate in the election via ID
+		void addVoter(unsigned int voterID);
+		//add a candidate to an issue
+		void addCandidateToIssue(unsigned int issueID, Candidate& candidate);
+		//remove an issue entirely using an ID
+		void removeIssue(unsigned int issueID);
+		//remove a voter using an ID
+		void removeVoter(unsigned int voterID);
+		//remove a candidate from an issue
+		void removeCandidateFromIssue(unsigned int issueID, unsigned int candidateID);
+
+		//constructors
+		Election();
+		Election(string name);
+};

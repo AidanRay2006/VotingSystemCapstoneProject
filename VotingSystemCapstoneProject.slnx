@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="VotingSystemCapstoneProject/VotingSystemCapstoneProject.vcxproj" />
+  <Project Path="VotingSystemCapstoneProject/VotingSystemCapstoneProject.vcxproj" Id="c6e741d7-7135-443f-9be2-399a661c7584" />
 </Solution>

@@ -1,15 +1,29 @@
+#include <iostream>
+#include "Candidate.h"
+#include "Election.h"
 using namespace std;
 
 int main() {
 	//vector of elections
+	vector<Election> elections;
+	//vector of administrators
+	vector<unsigned int> admins;
 
-	//ask the user to select an election
+	//an int to record the ID that the user enters
+	unsigned int userID;
 
-	//prompt the user to sign in using their ID
+	//ask the user to sign in with their ID
 
-	//if the user is an administrator, show the admin view
-	
-	//if the user is a voter, have them see the voter view
+	//check the ID against the list of admins to see if they are an administrator
 
-	//if the ID cannot be found in the election, display an error and go back to the select election screen
+	//if they are, show them the administrator view
+	//this will allow them to modify an existing election or add a new election
+
+	//if they are not an administrator, have them select an election to vote in
+	//when they select an election, check that election to see if that ID is registered to vote in it
+
+	//after they are done, return them to the initial screen
 }
+
+//to check if an ID is registered as an admin ID
+bool isAdministrator(unsigned int ID) {}
