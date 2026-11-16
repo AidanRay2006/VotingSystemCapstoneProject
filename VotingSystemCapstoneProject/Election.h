@@ -9,7 +9,7 @@ using namespace std::chrono;
 
 class Election {
 	private:
-		//represents and issue that will be voted on
+		//the issues that will be voted on
 		struct issue {
 			//what the issue is called
 			string name;
@@ -32,8 +32,7 @@ class Election {
 	public:
 		//getters
 		const string& getName() const;
-		const issue& getIssue(int issueID) const;
-		int getVoter(int voterID);
+		const int getIssue(string name) const;
 		time_point<system_clock>& getElectionOpen();
 		time_point<system_clock>& getElectionClose();
 
@@ -43,7 +42,7 @@ class Election {
 		void setElectionClose(time_point<system_clock>& closeTime);
 
 		//add an issue to the election
-		void addIssue(issue& issue);
+		void addIssue(string name);
 		//add a voter that can participate in the election via ID
 		void addVoter(unsigned int voterID);
 		//add a candidate to an issue
@@ -54,6 +53,8 @@ class Election {
 		void removeVoter(unsigned int voterID);
 		//remove a candidate from an issue
 		void removeCandidateFromIssue(unsigned int issueID, unsigned int candidateID);
+		//determine if a voterID is in this election
+		bool voterExists(unsigned int voterID);
 
 		//constructors
 		Election();
