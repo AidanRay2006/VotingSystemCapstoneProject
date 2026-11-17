@@ -19,25 +19,17 @@ int main() {
 	test.addIssue("Secretary");
 	test.addIssue("Treasurer");
 
-	Candidate candidate(1, "John Bosch");
-	test.addCandidateToIssue(0, candidate);
-	Candidate candidate(2, "Kate Higgins");
-	test.addCandidateToIssue(0, candidate);
+	vector<Candidate> candidates = {{1, "John Bosch"}, {2, "Kate Higgins"}, { 3, "Karen Strassman" }, { 4, "Brian Beacock" }, 
+		{ 5, "Liam O'Brian" },{ 6, "Kirk Thornton" }, { 7, "Megan Hollingshead" }, { 8, "Julie Ann Taylor" }};
 
-	Candidate candidate(3, "Karen Strassman");
-	test.addCandidateToIssue(1, candidate);
-	Candidate candidate(4, "Brian Beacock");
-	test.addCandidateToIssue(1, candidate);
-
-	Candidate candidate(5, "Liam O'Brian");
-	test.addCandidateToIssue(2, candidate);
-	Candidate candidate(6, "Kirk Thornton");
-	test.addCandidateToIssue(2, candidate);
-
-	Candidate candidate(7, "Megan Hollingshead");
-	test.addCandidateToIssue(3, candidate);
-	Candidate candidate(8, "Julie Ann Taylor");
-	test.addCandidateToIssue(3, candidate);
+	test.addCandidateToIssue(0, candidates[0]);
+	test.addCandidateToIssue(0, candidates[1]);
+	test.addCandidateToIssue(1, candidates[2]);
+	test.addCandidateToIssue(1, candidates[3]);
+	test.addCandidateToIssue(2, candidates[4]);
+	test.addCandidateToIssue(2, candidates[5]);
+	test.addCandidateToIssue(3, candidates[6]);
+	test.addCandidateToIssue(3, candidates[7]);
 
 	//ask the user to sign in with their ID
 
