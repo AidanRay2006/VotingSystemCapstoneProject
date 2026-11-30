@@ -3,7 +3,7 @@
 #include <vector>
 #include <unordered_map>
 #include <chrono>
-#include "Candidate.h"
+#include "Candidates.h"
 #include <algorithm>
 using namespace std;
 using namespace std::chrono;
@@ -80,7 +80,7 @@ void Election::addVoter(unsigned int voterID) {
 	sort(voters.begin(), voters.end());
 }
 
-void Election::addCandidateToIssue(unsigned int issueID, Candidate& candidate) {
+void Election::addCandidateToIssue(unsigned int issueID, Candidates& candidate) {
 	//first make sure that the issue exists
 	if (issueID < issues.size()) {
 		//then add the candidate at the specified issueID

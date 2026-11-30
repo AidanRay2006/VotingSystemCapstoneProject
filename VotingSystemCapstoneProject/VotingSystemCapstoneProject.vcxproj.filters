@@ -21,15 +21,18 @@
     <ClCompile Include="Election.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Candidate.cpp">
+    <ClCompile Include="Candidates.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Candidate.h">
+    <ClInclude Include="Candidates.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Election.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="User.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
