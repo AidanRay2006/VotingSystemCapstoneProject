@@ -1,4 +1,5 @@
 #include "Election.h"
+#include <iostream>
 #include <string>
 #include <vector>
 #include <unordered_map>
@@ -10,12 +11,14 @@ using namespace std::chrono;
 
 //constructors
 
-Election::Election() {
+Election::Election(unsigned int electionID) {
 	name = "";
+	this->electionID = electionID;
 }
 
-Election::Election(string name) {
+Election::Election(string name, unsigned int electionID) {
 	this->name = name;
+	this->electionID = electionID;
 }
 
 //functions
@@ -24,6 +27,10 @@ Election::Election(string name) {
 
 const string& Election::getName() const {
 	return name;
+}
+
+const unsigned int Election::getElectionID() const {
+	return electionID;
 }
 
 const int Election::getIssue(string name) const {
@@ -38,6 +45,16 @@ const int Election::getIssue(string name) const {
 
 	//if the issue cannot be found
 	return -1;
+}
+
+const void Election::listIssues() const {
+	for (int i = 0; i < issues.size(); i++) {
+		//print issue name and candidates
+		cout << issues[i].name << "\n\nCandidates:\n";
+		for (int j = 0; j < issues[i].candidates.size(); j++) {
+			cout << issues[i].candidates[j].getCandidateID() << ": " << issues[i].candidates[j].getCandidateName() << "\n\n";
+		}
+	}
 }
 
 time_point<system_clock>& Election::getElectionOpen() {
@@ -97,22 +114,22 @@ void Election::removeIssue(unsigned int issueID) {
 }
 
 void Election::removeVoter(unsigned int voterID) {
-	//check if the voter exists
-	if (voterExists(voterID)) {
-		//remove all instances of that voterID (there should only be one)
-		erase(voters, voterID);
-	}
+    voters.erase(
+        remove(voters.begin(), voters.end(), voterID),
+        voters.end());
 }
 
 void Election::removeCandidateFromIssue(unsigned int issueID, unsigned int candidateID) {
-	//make sure that the issue exists
-	if (issueID < issues.size()) {
-		//make sure that the candidate exists
-		if (candidateID < issues[issueID].candidates.size()) {
-			//remove all instances of that candidate (there should only be one)
-			erase(issues[issueID].candidates, candidateID);
-		}
-	}
+    if (issueID < issues.size()) {
+        auto& candidates = issues[issueID].candidates;
+
+        candidates.erase(
+            remove_if(candidates.begin(), candidates.end(),
+                [candidateID](const Candidates& candidate) {
+                    return candidate.getCandidateID() == candidateID;
+                }),
+            candidates.end());
+    }
 }
 
 bool Election::voterExists(unsigned int voterID) {

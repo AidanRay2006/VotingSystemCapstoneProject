@@ -13,11 +13,11 @@ class Election {
 		struct issue {
 			//what the issue is called
 			string name;
-
 			//the candidates that are running for the issue
 			vector<Candidates> candidates;
 		};
 
+		unsigned int electionID;
 		//name of the election
 		string name;
 		//a list of the issues that will be voted on
@@ -31,8 +31,10 @@ class Election {
 
 	public:
 		//getters
+		const unsigned int getElectionID() const;
 		const string& getName() const;
 		const int getIssue(string name) const;
+		const void listIssues() const;
 		time_point<system_clock>& getElectionOpen();
 		time_point<system_clock>& getElectionClose();
 
@@ -57,6 +59,6 @@ class Election {
 		bool voterExists(unsigned int voterID);
 
 		//constructors
-		Election();
-		Election(string name);
+		Election(unsigned int electionID);
+		Election(string name, unsigned int electionID);
 };

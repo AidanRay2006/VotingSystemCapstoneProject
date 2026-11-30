@@ -5,12 +5,12 @@ using namespace std;
 class User {
 private:
 	string userName;
+	// for type, 0 = admin, 1 = voter
 	unsigned int type, userID;
-
 public:
 	//getters
 	const string& getUserName() const { return userName; }
-	unsigned int getType() { return type; }
+	const unsigned int getType() { return type; }
 	const unsigned int getUserID() const { return userID; }
 
 	//setters

@@ -2,10 +2,11 @@
 #include "Candidates.h"
 #include "Election.h"
 #include "User.h"
+
 using namespace std;
 
-bool isUserf(unsigned int userID, vector<Candidates> candidates);
-void CandidateView();
+bool isUser(unsigned int userID, vector<User>& users);
+void VoterView(unsigned int voterID, Election test);
 void AdminView();
 
 int main() {
@@ -14,11 +15,9 @@ int main() {
 	
 	//vector of elections
 	vector<Election> elections;
-	//vector of administrators
-	vector<User> users = { { 301, "Corin" },{ 302, "Aidan" },{ 303, "Mats" },{ 304, "Murilo" } };
 
 	//the basic election that we will be using for testing
-	Election test("Test");
+	Election test("Test", 1);
 	
 	//Preset list positions up for election
 	test.addIssue("President");
@@ -26,10 +25,19 @@ int main() {
 	test.addIssue("Secretary");
 	test.addIssue("Treasurer");
 
+	//vector of users
+	vector<User> admins = { { 301, "Corin", 0 },{ 302, "Aidan", 0 },{ 303, "Mats", 0 },{ 304, "Murilo", 0 } }; //admins
+		
+	vector<User> voters = { { 201, "Liam", 1 }, { 202, "Noah", 1 }, { 203, "Ethan", 1 }, { 204, "Mason", 1 }, { 205, "Logan", 1 }, // voters
+		{ 206, "Owen", 1 }, { 207, "Lucas", 1 }, { 208, "Caleb", 1 }, { 209, "Wyatt", 1 }, { 210, "Isaac", 1 } };
+
+	for (auto& v : voters) {
+		test.addVoter(v.getUserID());
+	}
+
 	//Preset list of candidates
 	vector<Candidates> candidates = {{101, "John Bosch"}, {102, "Kate Higgins"}, {103, "Karen Strassman" }, {104, "Brian Beacock" }, 
 		{105, "Liam O'Brian" }, {106, "Kirk Thornton" }, {107, "Megan Hollingshead" }, {108, "Julie Ann Taylor" }};
-
 
 	test.addCandidateToIssue(0, candidates[0]);
 	test.addCandidateToIssue(0, candidates[1]);
@@ -40,24 +48,25 @@ int main() {
 	test.addCandidateToIssue(3, candidates[6]);
 	test.addCandidateToIssue(3, candidates[7]);
 
-	//determine desired view mode
-	cout << "Welcome to the Voting System Prototype\n0: Admin View\n1: Voter View\n\nEnter Number: ";
-	cin >> view;
-	
 	//ask the user to sign in with their ID
-	cout << "Enter your ID to access your account: ";
+	cout << "Welcome ot the Secure Voting Prototype\n\nEnter your ID to access your account: ";
 	cin >> userID;
 
 	bool isCandidate = false, isAdmin = false;
 	
 	//check the ID against the list of admins to see if they are an administrator
-	if (isUser(userID, users)) {
+
+
+	if (isUser(userID, voters)) {
 		isCandidate = true;
-		CandidateView();
+		VoterView(userID, test);
+	}
+	else if (isUser(userID, admins)) {
+		isAdmin = true;
+		AdminView();
 	}
 	else {
-		isAdmin = isUser(userID, users);
-		AdminView();
+		cout << "Not a valid ID";
 	}
 
 	//if they are not an administrator, have them select an election to vote in
@@ -67,8 +76,20 @@ int main() {
 	//after they are done, return them to the initial screen
 }
 
-void CandidateView() {
-	cout << "\n\nCandidate View\n\n";
+void VoterView(unsigned int voterID, Election test) {
+	unsigned int election;
+	cout << "\n\nHere are your eligible elections:\n";
+	if (test.voterExists(voterID)) {
+		cout << test.getElectionID() << ": " << test.getName();
+		cout << "\n\nWhich election would you like to vote in?\nElection: ";
+		cin >> election;
+		if (election == test.getElectionID()) {
+			test.listIssues();
+		}
+	}
+	else {
+		cout << "No Eligible Election";
+	}
 }
 
 void AdminView() {
@@ -76,9 +97,9 @@ void AdminView() {
 }
 
 //to check if a userID is registered
-bool isUser(unsigned int userID, vector<User> users) {
+bool isUser(unsigned int userID, vector<User>& users) {
 	for (auto& u : users) {
-		if (u.getUserID() == userID) {
+		if (userID == u.getUserID()) {
 			return true;
 		}
 	}
