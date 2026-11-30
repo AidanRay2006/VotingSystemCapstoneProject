@@ -139,7 +139,6 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Candidates.cpp" />
     <ClCompile Include="Election.cpp" />
     <ClCompile Include="Main.cpp" />
   </ItemGroup>
