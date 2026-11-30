@@ -34,7 +34,9 @@ class Election {
 		const unsigned int getElectionID() const;
 		const string& getName() const;
 		const int getIssue(string name) const;
-		const void listIssues() const;
+		const vector<issue> getIssues() const;
+		void listIssue(const issue& issue) const;
+		void listIssues() const;
 		time_point<system_clock>& getElectionOpen();
 		time_point<system_clock>& getElectionClose();
 
@@ -57,6 +59,8 @@ class Election {
 		void removeCandidateFromIssue(unsigned int issueID, unsigned int candidateID);
 		//determine if a voterID is in this election
 		bool voterExists(unsigned int voterID);
+		bool candidateExists(unsigned int candidateID, const issue& issue) const;
+		bool voteForCandidate(unsigned int issueID, unsigned int candidateID);
 
 		//constructors
 		Election(unsigned int electionID);

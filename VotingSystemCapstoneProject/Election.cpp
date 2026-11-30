@@ -47,13 +47,21 @@ const int Election::getIssue(string name) const {
 	return -1;
 }
 
-const void Election::listIssues() const {
+const vector<Election::issue> Election::getIssues() const {
+	return issues;
+}
+
+void Election::listIssue(const Election::issue& issue) const {
+	cout << issue.name << "\n\nCandidates:\n";
+	for (int i = 0; i < issue.candidates.size(); i++) {
+		cout << issue.candidates[i].getCandidateID() << ": " << issue.candidates[i].getCandidateName() << "\n\n";
+	}
+}
+
+void Election::listIssues() const {
 	for (int i = 0; i < issues.size(); i++) {
 		//print issue name and candidates
-		cout << issues[i].name << "\n\nCandidates:\n";
-		for (int j = 0; j < issues[i].candidates.size(); j++) {
-			cout << issues[i].candidates[j].getCandidateID() << ": " << issues[i].candidates[j].getCandidateName() << "\n\n";
-		}
+		listIssue(issues[i]);
 	}
 }
 
@@ -135,4 +143,29 @@ void Election::removeCandidateFromIssue(unsigned int issueID, unsigned int candi
 bool Election::voterExists(unsigned int voterID) {
 	//the list is sorted so it is safe to use a binary search
 	return binary_search(voters.begin(), voters.end(), voterID);
+}
+
+bool Election::candidateExists(unsigned int candidateID, const Election::issue& issue) const {
+	for (const Candidates& candidate : issue.candidates) {
+		if (candidate.getCandidateID() == candidateID) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+bool Election::voteForCandidate(unsigned int issueID, unsigned int candidateID) {
+	if (issueID >= issues.size()) {
+		return false;
+	}
+
+	for (Candidates& candidate : issues[issueID].candidates) {
+		if (candidate.getCandidateID() == candidateID) {
+			candidate.incrementVotes();
+			return true;
+		}
+	}
+
+	return false;
 }

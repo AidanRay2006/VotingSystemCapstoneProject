@@ -6,8 +6,9 @@
 using namespace std;
 
 bool isUser(unsigned int userID, vector<User>& users);
-void VoterView(unsigned int voterID, Election test);
+void VoterView(unsigned int voterID, Election& test);
 void AdminView();
+void voteForm(Election& test);
 
 int main() {
 	//an int to record the ID that the user enters
@@ -76,7 +77,7 @@ int main() {
 	//after they are done, return them to the initial screen
 }
 
-void VoterView(unsigned int voterID, Election test) {
+void VoterView(unsigned int voterID, Election& test) {
 	unsigned int election;
 	cout << "\n\nHere are your eligible elections:\n";
 	if (test.voterExists(voterID)) {
@@ -84,8 +85,11 @@ void VoterView(unsigned int voterID, Election test) {
 		cout << "\n\nWhich election would you like to vote in?\nElection: ";
 		cin >> election;
 		if (election == test.getElectionID()) {
-			test.listIssues();
+			cout << "\nEnter the corresponding ID to vote for a candidate.\n\n";
+			voteForm(test);
+			test.removeVoter(voterID); //since they have already voted
 		}
+
 	}
 	else {
 		cout << "No Eligible Election";
@@ -104,4 +108,21 @@ bool isUser(unsigned int userID, vector<User>& users) {
 		}
 	}
 	return false;
+}
+
+void voteForm(Election& test) {
+	unsigned int vote;
+	auto& issues = test.getIssues();
+	for (int i = 0; i < issues.size(); i++) {
+		//print issue name and candidates
+		test.listIssue(issues[i]);
+		
+		cout << "\nVote: ";
+		cin >> vote;
+		while (!test.voteForCandidate(i, vote)) {
+			cout << "\nThat candidate ID is not valid for this issue.\nVote: ";
+			cin >> vote;
+		}
+		cout << "Vote recorded.\n";
+	}
 }

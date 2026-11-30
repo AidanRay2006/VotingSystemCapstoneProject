@@ -14,11 +14,15 @@ class Candidates {
 		const unsigned int getCandidateID() const { return candidateID; }
 
 		//setters
-		void setCandidateName(string candidateName) {}
-		void setCandidateID(unsigned int candidateID) {}
+		void setCandidateName(string candidateName) {
+			Candidates::candidateName = candidateName;
+		}
+		void setCandidateID(unsigned int candidateID) {
+			Candidates::candidateID = candidateID;
+		}
 
 		//used for when a candidate is voted for
-		void incrementVotes() {}
+		void incrementVotes() { ++votes; }
 
 		//constructors
 		//the candidate needs an ID to exist so that it has an identifier
