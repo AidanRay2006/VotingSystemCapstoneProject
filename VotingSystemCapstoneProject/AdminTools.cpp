@@ -6,15 +6,20 @@ using namespace std;
 void listIssueNames(Election& election);
 void addIssueForm(Election& election);
 void removeIssueForm(Election& election);
+void addCandidateForm(Election& election);
+void removeCandidateForm(Election& election);
+int pickIssue(Election& election);
+bool candidateIDTaken(Election& election, unsigned int candidateID);
 unsigned int readNumber();
 
 void manageIssues(Election& election) {
 	unsigned int choice = 0;
 
 	//keep showing the menu until the admin chooses to go back
-	while (choice != 4) {
+	while (choice != 6) {
 		cout << "\n\nManaging issues for " << election.getName() << "\n\n";
-		cout << "1: View issues and candidates\n2: Add an issue\n3: Remove an issue\n4: Back\n\nChoice: ";
+		cout << "1: View issues and candidates\n2: Add an issue\n3: Remove an issue\n";
+		cout << "4: Add a candidate to an issue\n5: Remove a candidate from an issue\n6: Back\n\nChoice: ";
 		choice = readNumber();
 
 		if (choice == 1) {
@@ -27,7 +32,13 @@ void manageIssues(Election& election) {
 		else if (choice == 3) {
 			removeIssueForm(election);
 		}
-		else if (choice != 4) {
+		else if (choice == 4) {
+			addCandidateForm(election);
+		}
+		else if (choice == 5) {
+			removeCandidateForm(election);
+		}
+		else if (choice != 6) {
 			cout << "\nThat is not a valid option.";
 		}
 	}
@@ -73,23 +84,105 @@ void addIssueForm(Election& election) {
 
 void removeIssueForm(Election& election) {
 	auto issues = election.getIssues();
+	int issueID = pickIssue(election);
 
-	listIssueNames(election);
-	if (issues.size() == 0) {
+	if (issueID == -1) {
 		return;
 	}
 
-	cout << "\nNumber of the issue to remove: ";
+	election.removeIssue(issueID);
+	cout << "\n" << issues[issueID].name << " was removed.";
+}
+
+void addCandidateForm(Election& election) {
+	auto issues = election.getIssues();
+	int issueID = pickIssue(election);
+
+	if (issueID == -1) {
+		return;
+	}
+
+	cout << "\nID of the new candidate: ";
+	unsigned int candidateID = readNumber();
+
+	//0 is what readNumber returns for bad input, so it can't be used as an ID
+	if (candidateID == 0) {
+		cout << "\nThat is not a valid candidate ID.";
+		return;
+	}
+
+	//votes are cast by ID, so two candidates can't share one
+	if (candidateIDTaken(election, candidateID)) {
+		cout << "\nA candidate with the ID " << candidateID << " already exists in this election.";
+		return;
+	}
+
+	string name;
+	cout << "Name of the new candidate: ";
+	cin >> ws;
+	getline(cin, name);
+
+	Candidates candidate(candidateID, name);
+	election.addCandidateToIssue(issueID, candidate);
+	cout << "\n" << name << " was added to " << issues[issueID].name << ".";
+}
+
+void removeCandidateForm(Election& election) {
+	auto issues = election.getIssues();
+	int issueID = pickIssue(election);
+
+	if (issueID == -1) {
+		return;
+	}
+
+	//show the candidates running for that issue along with their IDs
+	cout << "\n";
+	election.listIssue(issues[issueID]);
+
+	cout << "ID of the candidate to remove: ";
+	unsigned int candidateID = readNumber();
+
+	if (!election.candidateExists(candidateID, issues[issueID])) {
+		cout << "\nThere is no candidate with that ID in " << issues[issueID].name << ".";
+		return;
+	}
+
+	election.removeCandidateFromIssue(issueID, candidateID);
+	cout << "\nCandidate " << candidateID << " was removed from " << issues[issueID].name << ".";
+}
+
+//has the admin pick an issue from the list and returns its index, or -1 if they didn't pick a valid one
+int pickIssue(Election& election) {
+	auto issues = election.getIssues();
+
+	listIssueNames(election);
+	if (issues.size() == 0) {
+		return -1;
+	}
+
+	cout << "\nNumber of the issue: ";
 	unsigned int number = readNumber();
 
 	if (number < 1 || number > issues.size()) {
 		cout << "\nThat is not a valid issue number.";
-		return;
+		return -1;
 	}
 
 	//the list starts at 1 for the admin, but the issues start at 0
-	election.removeIssue(number - 1);
-	cout << "\n" << issues[number - 1].name << " was removed.";
+	return number - 1;
+}
+
+//checks every issue in the election for a candidate with this ID
+bool candidateIDTaken(Election& election, unsigned int candidateID) {
+	auto issues = election.getIssues();
+
+	for (int i = 0; i < issues.size(); i++) {
+		if (election.candidateExists(candidateID, issues[i])) {
+			return true;
+		}
+	}
+
+	return false;
 }
 
 //reads a number and returns 0 if the admin typed something that isn't one
