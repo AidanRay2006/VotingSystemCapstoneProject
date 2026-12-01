@@ -10,7 +10,7 @@ class Candidates {
 	public:
 		//getters
 		const string& getCandidateName() const { return candidateName; }
-		unsigned int getVotes() { return votes; }
+		unsigned int getVotes() const { return votes; }
 		const unsigned int getCandidateID() const { return candidateID; }
 
 		//setters
