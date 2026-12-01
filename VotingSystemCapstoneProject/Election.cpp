@@ -33,7 +33,7 @@ const unsigned int Election::getElectionID() const {
 	return electionID;
 }
 
-const int Election::getIssue(string name) const {
+const int Election::getIssue(const string& name) const {
 	//there shouldn't be that many issues in a given election, so a for loop is fine for searching
 	for (int i = 0; i < issues.size(); i++) {
 		//if the issues name is the one being searched for
@@ -47,7 +47,7 @@ const int Election::getIssue(string name) const {
 	return -1;
 }
 
-const vector<Election::issue> Election::getIssues() const {
+const vector<Election::issue>& Election::getIssues() const {
 	return issues;
 }
 
@@ -75,7 +75,7 @@ time_point<system_clock>& Election::getElectionClose() {
 
 //setters
 
-void Election::setName(string name) {
+void Election::setName(string& name) {
 	this->name = name;
 }
 
@@ -89,7 +89,7 @@ void Election::setElectionClose(time_point<system_clock>& closeTime) {
 
 //additional functions
 
-void Election::addIssue(string name) {
+void Election::addIssue(const string& name) {
 	//create a new issue and set its name
 	Election::issue issue;
 	issue.name = name;
@@ -98,14 +98,14 @@ void Election::addIssue(string name) {
 	issues.push_back(issue);
 }
 
-void Election::addVoter(unsigned int voterID) {
+void Election::addVoter(const unsigned int& voterID) {
 	//add the new voterID to the list of voters
 	voters.push_back(voterID);
 	//sort the list for easier lookup
 	sort(voters.begin(), voters.end());
 }
 
-void Election::addCandidateToIssue(unsigned int issueID, Candidate& candidate) {
+void Election::addCandidateToIssue(const unsigned int& issueID, const Candidate& candidate) {
 	//first make sure that the issue exists
 	if (issueID < issues.size()) {
 		//then add the candidate at the specified issueID
@@ -113,7 +113,7 @@ void Election::addCandidateToIssue(unsigned int issueID, Candidate& candidate) {
 	}
 }
 
-void Election::removeIssue(unsigned int issueID) {
+void Election::removeIssue(const unsigned int& issueID) {
 	//first make sure that the issue exists
 	if (issueID < issues.size()) {
 		//the remove at the specified issueID using the erase function
@@ -121,13 +121,13 @@ void Election::removeIssue(unsigned int issueID) {
 	}
 }
 
-void Election::removeVoter(unsigned int voterID) {
+void Election::removeVoter(const unsigned int& voterID) {
     voters.erase(
         remove(voters.begin(), voters.end(), voterID),
         voters.end());
 }
 
-void Election::removeCandidateFromIssue(unsigned int issueID, unsigned int candidateID) {
+void Election::removeCandidateFromIssue(const unsigned int& issueID, const unsigned int& candidateID) {
     if (issueID < issues.size()) {
         auto& candidates = issues[issueID].candidates;
 
@@ -140,12 +140,12 @@ void Election::removeCandidateFromIssue(unsigned int issueID, unsigned int candi
     }
 }
 
-bool Election::voterExists(unsigned int voterID) {
+bool Election::voterExists(const unsigned int& voterID) {
 	//the list is sorted so it is safe to use a binary search
 	return binary_search(voters.begin(), voters.end(), voterID);
 }
 
-bool Election::candidateExists(unsigned int candidateID, const Election::issue& issue) const {
+bool Election::candidateExists(const unsigned int& candidateID, const Election::issue& issue) const {
 	for (const Candidate& candidate : issue.candidates) {
 		if (candidate.getCandidateID() == candidateID) {
 			return true;
@@ -155,7 +155,7 @@ bool Election::candidateExists(unsigned int candidateID, const Election::issue& 
 	return false;
 }
 
-bool Election::voteForCandidate(unsigned int issueID, unsigned int candidateID) {
+bool Election::voteForCandidate(const unsigned int& issueID, const unsigned int& candidateID) {
 	if (issueID >= issues.size()) {
 		return false;
 	}

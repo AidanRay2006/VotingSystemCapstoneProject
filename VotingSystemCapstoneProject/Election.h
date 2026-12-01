@@ -33,34 +33,34 @@ class Election {
 		//getters
 		const unsigned int getElectionID() const;
 		const string& getName() const;
-		const int getIssue(string name) const;
-		const vector<issue> getIssues() const;
+		const int getIssue(const string& name) const;
+		const vector<issue>& getIssues() const;
 		void listIssue(const issue& issue) const;
 		void listIssues() const;
 		time_point<system_clock>& getElectionOpen();
 		time_point<system_clock>& getElectionClose();
 
 		//setters
-		void setName(string name);
+		void setName(string& name);
 		void setElectionOpen(time_point<system_clock>& openTime);
 		void setElectionClose(time_point<system_clock>& closeTime);
 
 		//add an issue to the election
-		void addIssue(string name);
+		void addIssue(const string& name);
 		//add a voter that can participate in the election via ID
-		void addVoter(unsigned int voterID);
+		void addVoter(const unsigned int& voterID);
 		//add a candidate to an issue
-		void addCandidateToIssue(unsigned int issueID, Candidate& candidate);
+		void addCandidateToIssue(const unsigned int& issueID, const Candidate& candidate);
 		//remove an issue entirely using an ID
-		void removeIssue(unsigned int issueID);
+		void removeIssue(const unsigned int& issueID);
 		//remove a voter using an ID
-		void removeVoter(unsigned int voterID);
+		void removeVoter(const unsigned int& voterID);
 		//remove a candidate from an issue
-		void removeCandidateFromIssue(unsigned int issueID, unsigned int candidateID);
+		void removeCandidateFromIssue(const unsigned int& issueID, const unsigned int& candidateID);
 		//determine if a voterID is in this election
-		bool voterExists(unsigned int voterID);
-		bool candidateExists(unsigned int candidateID, const issue& issue) const;
-		bool voteForCandidate(unsigned int issueID, unsigned int candidateID);
+		bool voterExists(const unsigned int& voterID);
+		bool candidateExists(const unsigned int& candidateID, const issue& issue) const;
+		bool voteForCandidate(const unsigned int& issueID, const unsigned int& candidateID);
 
 		//constructors
 		Election(unsigned int electionID);
