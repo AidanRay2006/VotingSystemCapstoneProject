@@ -3,7 +3,7 @@
 #include <vector>
 #include <unordered_map>
 #include <chrono>
-#include "Candidates.h"
+#include "Candidate.h"
 using namespace std;
 using namespace std::chrono;
 
@@ -14,7 +14,7 @@ class Election {
 			//what the issue is called
 			string name;
 			//the candidates that are running for the issue
-			vector<Candidates> candidates;
+			vector<Candidate> candidates;
 		};
 
 		unsigned int electionID;
@@ -50,7 +50,7 @@ class Election {
 		//add a voter that can participate in the election via ID
 		void addVoter(unsigned int voterID);
 		//add a candidate to an issue
-		void addCandidateToIssue(unsigned int issueID, Candidates& candidate);
+		void addCandidateToIssue(unsigned int issueID, Candidate& candidate);
 		//remove an issue entirely using an ID
 		void removeIssue(unsigned int issueID);
 		//remove a voter using an ID

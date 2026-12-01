@@ -14,14 +14,12 @@ public:
 	const unsigned int getUserID() const { return userID; }
 
 	//setters
-	void setUserName(string candidateName) {}
-	void setUserID(unsigned int candidateID) {}
-
-	//used for when a candidate is voted for
-	void incrementVotes() {}
+	void setUserName(string userName) {
+		User::userName = userName;
+	}
 
 	//constructors
-	//the candidate needs an ID to exist so that it has an identifier
+	//the user needs an ID to exist and a type so that it has an identifier
 	User(unsigned int userID, unsigned int type) {
 		User::userName = "";
 		User::userID = userID;

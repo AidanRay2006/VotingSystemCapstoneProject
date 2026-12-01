@@ -180,7 +180,7 @@ void addCandidateForm(Election& election) {
 	cin >> ws;
 	getline(cin, name);
 
-	Candidates candidate(candidateID, name);
+	Candidate candidate(candidateID, name);
 	election.addCandidateToIssue(issueID, candidate);
 	cout << "\n" << name << " was added to " << issues[issueID].name << ".";
 }

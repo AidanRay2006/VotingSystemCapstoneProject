@@ -4,7 +4,7 @@
 #include <vector>
 #include <unordered_map>
 #include <chrono>
-#include "Candidates.h"
+#include "Candidate.h"
 #include <algorithm>
 using namespace std;
 using namespace std::chrono;
@@ -105,7 +105,7 @@ void Election::addVoter(unsigned int voterID) {
 	sort(voters.begin(), voters.end());
 }
 
-void Election::addCandidateToIssue(unsigned int issueID, Candidates& candidate) {
+void Election::addCandidateToIssue(unsigned int issueID, Candidate& candidate) {
 	//first make sure that the issue exists
 	if (issueID < issues.size()) {
 		//then add the candidate at the specified issueID
@@ -133,7 +133,7 @@ void Election::removeCandidateFromIssue(unsigned int issueID, unsigned int candi
 
         candidates.erase(
             remove_if(candidates.begin(), candidates.end(),
-                [candidateID](const Candidates& candidate) {
+                [candidateID](const Candidate& candidate) {
                     return candidate.getCandidateID() == candidateID;
                 }),
             candidates.end());
@@ -146,7 +146,7 @@ bool Election::voterExists(unsigned int voterID) {
 }
 
 bool Election::candidateExists(unsigned int candidateID, const Election::issue& issue) const {
-	for (const Candidates& candidate : issue.candidates) {
+	for (const Candidate& candidate : issue.candidates) {
 		if (candidate.getCandidateID() == candidateID) {
 			return true;
 		}
@@ -160,7 +160,7 @@ bool Election::voteForCandidate(unsigned int issueID, unsigned int candidateID) 
 		return false;
 	}
 
-	for (Candidates& candidate : issues[issueID].candidates) {
+	for (Candidate& candidate : issues[issueID].candidates) {
 		if (candidate.getCandidateID() == candidateID) {
 			candidate.incrementVotes();
 			return true;

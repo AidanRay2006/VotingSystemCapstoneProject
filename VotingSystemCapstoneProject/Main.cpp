@@ -1,5 +1,5 @@
 #include <iostream>
-#include "Candidates.h"
+#include "Candidate.h"
 #include "Election.h"
 #include "User.h"
 
@@ -12,7 +12,7 @@ void voteForm(Election& test);
 
 int main() {
 	//an int to record the ID that the user enters
-	unsigned int userID, view;
+	unsigned int userID;
 	
 	//vector of elections
 	vector<Election> elections;
@@ -37,7 +37,7 @@ int main() {
 	}
 
 	//Preset list of candidates
-	vector<Candidates> candidates = {{101, "John Bosch"}, {102, "Kate Higgins"}, {103, "Karen Strassman" }, {104, "Brian Beacock" }, 
+	vector<Candidate> candidates = {{101, "John Bosch"}, {102, "Kate Higgins"}, {103, "Karen Strassman" }, {104, "Brian Beacock" }, 
 		{105, "Liam O'Brian" }, {106, "Kirk Thornton" }, {107, "Megan Hollingshead" }, {108, "Julie Ann Taylor" }};
 
 	test.addCandidateToIssue(0, candidates[0]);
