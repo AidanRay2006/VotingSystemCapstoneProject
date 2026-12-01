@@ -45,8 +45,66 @@ void manageIssues(Election& election) {
 }
 
 void showResults(Election& election) {
-	//placeholder so the admin menu can call this until it is implemented
-	cout << "\n\nComing soon\n\n";
+	auto issues = election.getIssues();
+
+	cout << "\n\nResults for " << election.getName() << "\n";
+
+	if (issues.size() == 0) {
+		cout << "\nThere are no issues in this election yet.\n";
+		return;
+	}
+
+	for (int i = 0; i < issues.size(); i++) {
+		auto& candidates = issues[i].candidates;
+		unsigned int totalVotes = 0, mostVotes = 0;
+
+		cout << "\n" << issues[i].name << "\n";
+
+		if (candidates.size() == 0) {
+			cout << "No candidates are running for this issue.\n";
+			continue;
+		}
+
+		//print every candidate's votes while finding the total and the highest count
+		for (int j = 0; j < candidates.size(); j++) {
+			unsigned int votes = candidates[j].getVotes();
+
+			cout << candidates[j].getCandidateID() << ": " << candidates[j].getCandidateName() << " - " << votes;
+			cout << (votes == 1 ? " vote\n" : " votes\n");
+
+			totalVotes += votes;
+			if (votes > mostVotes) {
+				mostVotes = votes;
+			}
+		}
+
+		cout << "Total votes: " << totalVotes << "\n";
+
+		if (totalVotes == 0) {
+			cout << "No votes have been cast yet.\n";
+			continue;
+		}
+
+		//everyone with the highest count wins, so more than one name means a tie
+		string winners = "";
+		int winnerCount = 0;
+		for (int j = 0; j < candidates.size(); j++) {
+			if (candidates[j].getVotes() == mostVotes) {
+				if (winnerCount > 0) {
+					winners += " and ";
+				}
+				winners += candidates[j].getCandidateName();
+				winnerCount++;
+			}
+		}
+
+		if (winnerCount == 1) {
+			cout << "Winner: " << winners << "\n";
+		}
+		else {
+			cout << "Tie between " << winners << "\n";
+		}
+	}
 }
 
 //prints each issue with the number the admin uses to pick it
