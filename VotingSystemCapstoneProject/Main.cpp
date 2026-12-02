@@ -13,6 +13,7 @@ void listElections(vector<Election>& elections);
 void createElectionForm(vector<Election>& elections);
 int pickElection(vector<Election>& elections);
 void manageElection(Election& election);
+void renameElectionForm(Election& election);
 void voteForm(Election& test);
 
 int main() {
@@ -189,9 +190,9 @@ int pickElection(vector<Election>& elections) {
 void manageElection(Election& election) {
 	unsigned int choice = 0;
 
-	while (choice != 3) {
+	while (choice != 4) {
 		cout << "\n\nManaging " << election.getName() << "\n\n";
-		cout << "1: Issues and candidates\n2: Results\n3: Back\n\nChoice: ";
+		cout << "1: Issues and candidates\n2: Results\n3: Rename\n4: Back\n\nChoice: ";
 		choice = readNumber();
 
 		if (choice == 1) {
@@ -200,10 +201,24 @@ void manageElection(Election& election) {
 		else if (choice == 2) {
 			showResults(election);
 		}
-		else if (choice != 3) {
+		else if (choice == 3) {
+			renameElectionForm(election);
+		}
+		else if (choice != 4) {
 			cout << "\nThat is not a valid option.";
 		}
 	}
+}
+
+void renameElectionForm(Election& election) {
+	string name;
+
+	cout << "\nNew name for " << election.getName() << ": ";
+	cin >> ws;
+	getline(cin, name);
+
+	election.setName(name);
+	cout << "\nThe election was renamed to " << name << ".";
 }
 
 //to check if a userID is registered
