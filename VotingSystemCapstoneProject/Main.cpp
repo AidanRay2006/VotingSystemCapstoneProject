@@ -10,6 +10,7 @@ bool isUser(unsigned int userID, vector<User>& users);
 void VoterView(unsigned int voterID, Election& test);
 void AdminView(vector<Election>& elections);
 void listElections(vector<Election>& elections);
+void createElectionForm(vector<Election>& elections);
 int pickElection(vector<Election>& elections);
 void manageElection(Election& election);
 void voteForm(Election& test);
@@ -109,20 +110,23 @@ void AdminView(vector<Election>& elections) {
 	cout << "\n\nAdmin View";
 
 	//keep showing the menu until the admin logs out
-	while (choice != 3) {
-		cout << "\n\n1: View elections\n2: Manage an election\n3: Log out\n\nChoice: ";
+	while (choice != 4) {
+		cout << "\n\n1: View elections\n2: Create an election\n3: Manage an election\n4: Log out\n\nChoice: ";
 		choice = readNumber();
 
 		if (choice == 1) {
 			listElections(elections);
 		}
 		else if (choice == 2) {
+			createElectionForm(elections);
+		}
+		else if (choice == 3) {
 			int index = pickElection(elections);
 			if (index != -1) {
 				manageElection(elections[index]);
 			}
 		}
-		else if (choice != 3) {
+		else if (choice != 4) {
 			cout << "\nThat is not a valid option.";
 		}
 	}
@@ -139,6 +143,26 @@ void listElections(vector<Election>& elections) {
 	for (auto& e : elections) {
 		cout << e.getElectionID() << ": " << e.getName() << "\n";
 	}
+}
+
+void createElectionForm(vector<Election>& elections) {
+	string name;
+
+	cout << "\nName of the new election: ";
+	//skip the leftover newline so names with spaces work
+	cin >> ws;
+	getline(cin, name);
+
+	//give the new election the next ID after the highest one so no two elections share an ID
+	unsigned int electionID = 1;
+	for (auto& e : elections) {
+		if (e.getElectionID() >= electionID) {
+			electionID = e.getElectionID() + 1;
+		}
+	}
+
+	elections.push_back(Election(name, electionID));
+	cout << "\n" << name << " was created with the ID " << electionID << ". Choose Manage an election to add its issues and candidates.";
 }
 
 //has the admin pick an election by its ID and returns where it is in the list, or -1 if it doesn't exist
