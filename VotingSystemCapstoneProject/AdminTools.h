@@ -6,3 +6,5 @@ using namespace std;
 void manageIssues(Election& election);
 //prints the vote totals for every candidate and the winner of each issue
 void showResults(Election& election);
+//reads a number and returns 0 if what was typed isn't one
+unsigned int readNumber();

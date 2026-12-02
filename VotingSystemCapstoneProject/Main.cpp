@@ -2,12 +2,16 @@
 #include "Candidate.h"
 #include "Election.h"
 #include "User.h"
+#include "AdminTools.h"
 
 using namespace std;
 
 bool isUser(unsigned int userID, vector<User>& users);
 void VoterView(unsigned int voterID, Election& test);
-void AdminView();
+void AdminView(vector<Election>& elections);
+void listElections(vector<Election>& elections);
+int pickElection(vector<Election>& elections);
+void manageElection(Election& election);
 void voteForm(Election& test);
 
 int main() {
@@ -49,6 +53,9 @@ int main() {
 	test.addCandidateToIssue(3, candidates[6]);
 	test.addCandidateToIssue(3, candidates[7]);
 
+	//add the test election to the list so voters and admins both work on the same copy
+	elections.push_back(test);
+
 	//ask the user to sign in with their ID
 	cout << "Welcome ot the Secure Voting Prototype\n\nEnter your ID to access your account: ";
 	cin >> userID;
@@ -60,11 +67,11 @@ int main() {
 
 	if (isUser(userID, voters)) {
 		isCandidate = true;
-		VoterView(userID, test);
+		VoterView(userID, elections[0]);
 	}
 	else if (isUser(userID, admins)) {
 		isAdmin = true;
-		AdminView();
+		AdminView(elections);
 	}
 	else {
 		cout << "Not a valid ID";
@@ -96,8 +103,83 @@ void VoterView(unsigned int voterID, Election& test) {
 	}
 }
 
-void AdminView() {
-	cout << "\n\nAdmin View\n\n";
+void AdminView(vector<Election>& elections) {
+	unsigned int choice = 0;
+
+	cout << "\n\nAdmin View";
+
+	//keep showing the menu until the admin logs out
+	while (choice != 3) {
+		cout << "\n\n1: View elections\n2: Manage an election\n3: Log out\n\nChoice: ";
+		choice = readNumber();
+
+		if (choice == 1) {
+			listElections(elections);
+		}
+		else if (choice == 2) {
+			int index = pickElection(elections);
+			if (index != -1) {
+				manageElection(elections[index]);
+			}
+		}
+		else if (choice != 3) {
+			cout << "\nThat is not a valid option.";
+		}
+	}
+}
+
+//prints every election with the ID the admin uses to pick it
+void listElections(vector<Election>& elections) {
+	if (elections.size() == 0) {
+		cout << "\nThere are no elections yet.\n";
+		return;
+	}
+
+	cout << "\n";
+	for (auto& e : elections) {
+		cout << e.getElectionID() << ": " << e.getName() << "\n";
+	}
+}
+
+//has the admin pick an election by its ID and returns where it is in the list, or -1 if it doesn't exist
+int pickElection(vector<Election>& elections) {
+	listElections(elections);
+	if (elections.size() == 0) {
+		return -1;
+	}
+
+	cout << "\nID of the election: ";
+	unsigned int electionID = readNumber();
+
+	for (int i = 0; i < elections.size(); i++) {
+		if (elections[i].getElectionID() == electionID) {
+			return i;
+		}
+	}
+
+	cout << "\nThere is no election with that ID.";
+	return -1;
+}
+
+//the options for one election, until the admin goes back to the admin menu
+void manageElection(Election& election) {
+	unsigned int choice = 0;
+
+	while (choice != 3) {
+		cout << "\n\nManaging " << election.getName() << "\n\n";
+		cout << "1: Issues and candidates\n2: Results\n3: Back\n\nChoice: ";
+		choice = readNumber();
+
+		if (choice == 1) {
+			manageIssues(election);
+		}
+		else if (choice == 2) {
+			showResults(election);
+		}
+		else if (choice != 3) {
+			cout << "\nThat is not a valid option.";
+		}
+	}
 }
 
 //to check if a userID is registered
