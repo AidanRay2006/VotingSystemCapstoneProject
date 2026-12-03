@@ -11,11 +11,15 @@ using namespace std;
 
 bool isUser(unsigned int userID, vector<User>& users);
 void VoterView(unsigned int voterID, Election& test);
-void AdminView(vector<Election>& elections);
+void AdminView(vector<Election>& elections, vector<User>& voters);
 void listElections(vector<Election>& elections);
 void createElectionForm(vector<Election>& elections);
 int pickElection(vector<Election>& elections);
-void manageElection(Election& election);
+void manageElection(Election& election, vector<User>& voters);
+void manageVoters(Election& election, vector<User>& voters);
+void listVoters(Election& election, vector<User>& voters);
+void addVoterForm(Election& election, vector<User>& voters);
+void removeVoterForm(Election& election);
 void renameElectionForm(Election& election);
 void setTimesForm(Election& election);
 bool readDateTime(time_point<system_clock>& result);
@@ -79,7 +83,7 @@ int main() {
 	}
 	else if (isUser(userID, admins)) {
 		isAdmin = true;
-		AdminView(elections);
+		AdminView(elections, voters);
 	}
 	else {
 		cout << "Not a valid ID";
@@ -111,7 +115,7 @@ void VoterView(unsigned int voterID, Election& test) {
 	}
 }
 
-void AdminView(vector<Election>& elections) {
+void AdminView(vector<Election>& elections, vector<User>& voters) {
 	unsigned int choice = 0;
 
 	cout << "\n\nAdmin View";
@@ -130,7 +134,7 @@ void AdminView(vector<Election>& elections) {
 		else if (choice == 3) {
 			int index = pickElection(elections);
 			if (index != -1) {
-				manageElection(elections[index]);
+				manageElection(elections[index], voters);
 			}
 		}
 		else if (choice != 4) {
@@ -193,12 +197,12 @@ int pickElection(vector<Election>& elections) {
 }
 
 //the options for one election, until the admin goes back to the admin menu
-void manageElection(Election& election) {
+void manageElection(Election& election, vector<User>& voters) {
 	unsigned int choice = 0;
 
-	while (choice != 5) {
+	while (choice != 6) {
 		cout << "\n\nManaging " << election.getName() << "\n\n";
-		cout << "1: Issues and candidates\n2: Results\n3: Rename\n4: Voting times\n5: Back\n\nChoice: ";
+		cout << "1: Issues and candidates\n2: Results\n3: Rename\n4: Voting times\n5: Voters\n6: Back\n\nChoice: ";
 		choice = readNumber();
 
 		if (choice == 1) {
@@ -213,10 +217,87 @@ void manageElection(Election& election) {
 		else if (choice == 4) {
 			setTimesForm(election);
 		}
-		else if (choice != 5) {
+		else if (choice == 5) {
+			manageVoters(election, voters);
+		}
+		else if (choice != 6) {
 			cout << "\nThat is not a valid option.";
 		}
 	}
+}
+
+//lets the admin choose which voters can vote in this election
+void manageVoters(Election& election, vector<User>& voters) {
+	unsigned int choice = 0;
+
+	while (choice != 4) {
+		cout << "\n\nVoters for " << election.getName() << "\n\n";
+		cout << "1: View voters\n2: Add a voter\n3: Remove a voter\n4: Back\n\nChoice: ";
+		choice = readNumber();
+
+		if (choice == 1) {
+			listVoters(election, voters);
+		}
+		else if (choice == 2) {
+			addVoterForm(election, voters);
+		}
+		else if (choice == 3) {
+			removeVoterForm(election);
+		}
+		else if (choice != 4) {
+			cout << "\nThat is not a valid option.";
+		}
+	}
+}
+
+//prints every registered voter who can vote in this election
+void listVoters(Election& election, vector<User>& voters) {
+	int count = 0;
+
+	cout << "\n";
+	for (auto& v : voters) {
+		if (election.voterExists(v.getUserID())) {
+			cout << v.getUserID() << ": " << v.getUserName() << "\n";
+			count++;
+		}
+	}
+
+	//the voter view removes voters once they vote, so they won't show here after voting
+	if (count == 0) {
+		cout << "No one can vote in this election right now.\n";
+	}
+}
+
+void addVoterForm(Election& election, vector<User>& voters) {
+	cout << "\nID of the voter to add: ";
+	unsigned int voterID = readNumber();
+
+	//only registered voters can be added, not admins or IDs that don't exist
+	if (!isUser(voterID, voters)) {
+		cout << "\nThere is no voter with that ID.";
+		return;
+	}
+
+	if (election.voterExists(voterID)) {
+		cout << "\nThat voter can already vote in this election.";
+		return;
+	}
+
+	election.addVoter(voterID);
+	cout << "\nVoter " << voterID << " can now vote in " << election.getName() << ".";
+}
+
+void removeVoterForm(Election& election) {
+	cout << "\nID of the voter to remove: ";
+	unsigned int voterID = readNumber();
+
+	if (!election.voterExists(voterID)) {
+		cout << "\nThat voter isn't in this election.";
+		return;
+	}
+
+	election.removeVoter(voterID);
+	cout << "\nVoter " << voterID << " was removed from " << election.getName() << ".";
 }
 
 void renameElectionForm(Election& election) {
