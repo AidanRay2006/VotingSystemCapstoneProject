@@ -10,7 +10,6 @@ void addCandidateForm(Election& election);
 void removeCandidateForm(Election& election);
 int pickIssue(Election& election);
 bool candidateIDTaken(Election& election, unsigned int candidateID);
-unsigned int readNumber();
 
 void manageIssues(Election& election) {
 	unsigned int choice = 0;
