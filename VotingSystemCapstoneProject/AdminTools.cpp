@@ -1,6 +1,6 @@
-#include "AdminTools.h"
 #include <iostream>
 #include <string>
+#include "Election.h"
 using namespace std;
 
 void listIssueNames(const Election& election);
@@ -10,7 +10,11 @@ void addCandidateForm(Election& election);
 void removeCandidateForm(Election& election);
 int pickIssue(const Election& election);
 bool candidateIDTaken(const Election& election, const unsigned int& candidateID);
-
+void manageIssues(Election& election);
+//prints the vote totals for every candidate and the winner of each issue
+void showResults(const Election& election);
+//reads a number and returns 0 if what was typed isn't one
+unsigned int readNumber();
 
 void manageIssues(Election& election) {
 	unsigned int choice = 0;
