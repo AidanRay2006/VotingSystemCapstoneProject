@@ -8,7 +8,7 @@
 #include "User.h"
 
 // functions from VoterView.cpp
-bool isUser(const unsigned int& userID, vector<User>& users);
+bool isUser(const unsigned int& userID, const vector<User>& users);
 
 // functions from AdminTools.cpp
 unsigned int readNumber();
