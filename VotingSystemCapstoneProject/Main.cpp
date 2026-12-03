@@ -24,7 +24,7 @@ void renameElectionForm(Election& election);
 void setTimesForm(Election& election);
 bool readDateTime(time_point<system_clock>& result);
 void printDateTime(time_point<system_clock>& time);
-void voteForm(Election& test);
+void votingForm(Election& test);
 
 int main() {
 	//an int to record the ID that the user enters
