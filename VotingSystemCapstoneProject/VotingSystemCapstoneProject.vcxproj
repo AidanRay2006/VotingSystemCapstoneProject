@@ -146,7 +146,6 @@
     <ClCompile Include="VoterView.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="AdminTools.h" />
     <ClInclude Include="Candidate.h" />
     <ClInclude Include="Election.h" />
     <ClInclude Include="User.h" />

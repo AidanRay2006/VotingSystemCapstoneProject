@@ -3,13 +3,14 @@
 #include <string>
 using namespace std;
 
-void listIssueNames(Election& election);
+void listIssueNames(const Election& election);
 void addIssueForm(Election& election);
 void removeIssueForm(Election& election);
 void addCandidateForm(Election& election);
 void removeCandidateForm(Election& election);
-int pickIssue(Election& election);
-bool candidateIDTaken(Election& election, unsigned int candidateID);
+int pickIssue(const Election& election);
+bool candidateIDTaken(const Election& election, const unsigned int& candidateID);
+
 
 void manageIssues(Election& election) {
 	unsigned int choice = 0;
@@ -43,7 +44,7 @@ void manageIssues(Election& election) {
 	}
 }
 
-void showResults(Election& election) {
+void showResults(const Election& election) {
 	auto issues = election.getIssues();
 
 	cout << "\n\nResults for " << election.getName() << "\n";
@@ -107,7 +108,7 @@ void showResults(Election& election) {
 }
 
 //prints each issue with the number the admin uses to pick it
-void listIssueNames(Election& election) {
+void listIssueNames(const Election& election) {
 	auto issues = election.getIssues();
 
 	if (issues.size() == 0) {
@@ -209,7 +210,7 @@ void removeCandidateForm(Election& election) {
 }
 
 //has the admin pick an issue from the list and returns its index, or -1 if they didn't pick a valid one
-int pickIssue(Election& election) {
+int pickIssue(const Election& election) {
 	auto issues = election.getIssues();
 
 	listIssueNames(election);
@@ -230,7 +231,7 @@ int pickIssue(Election& election) {
 }
 
 //checks every issue in the election for a candidate with this ID
-bool candidateIDTaken(Election& election, unsigned int candidateID) {
+bool candidateIDTaken(const Election& election, const unsigned int& candidateID) {
 	auto issues = election.getIssues();
 
 	for (int i = 0; i < issues.size(); i++) {

@@ -38,9 +38,6 @@
     <ClInclude Include="User.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="AdminTools.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Candidate.h">
       <Filter>Header Files</Filter>
     </ClInclude>

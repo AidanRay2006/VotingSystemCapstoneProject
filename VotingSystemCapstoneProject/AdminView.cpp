@@ -8,20 +8,20 @@
 #include "User.h"
 #include "AdminTools.h"
 
-bool isUser(unsigned int userID, vector<User>& users);
+bool isUser(const unsigned int& userID, vector<User>& users);
 
-void listElections(vector<Election>& elections);
+void listElections(const vector<Election>& elections);
 void createElectionForm(vector<Election>& elections);
-int pickElection(vector<Election>& elections);
+int pickElection(const vector<Election>& elections);
 void manageElection(Election& election, vector<User>& voters);
 void manageVoters(Election& election, vector<User>& voters);
-void listVoters(Election& election, vector<User>& voters);
+void listVoters(Election& election, const vector<User>& voters);
 void addVoterForm(Election& election, vector<User>& voters);
 void removeVoterForm(Election& election);
 void renameElectionForm(Election& election);
 void setTimesForm(Election& election);
-bool readDateTime(time_point<system_clock>& result);
-void printDateTime(time_point<system_clock>& time);
+bool testDateTime(time_point<system_clock>& result);
+void printDateTime(const time_point<system_clock>& time);
 
 void AdminView(vector<Election>& elections, vector<User>& voters) {
 	unsigned int choice = 0;
@@ -52,7 +52,7 @@ void AdminView(vector<Election>& elections, vector<User>& voters) {
 }
 
 //prints every election with the ID the admin uses to pick it
-void listElections(vector<Election>& elections) {
+void listElections(const vector<Election>& elections) {
 	if (elections.size() == 0) {
 		cout << "\nThere are no elections yet.\n";
 		return;
@@ -85,7 +85,7 @@ void createElectionForm(vector<Election>& elections) {
 }
 
 //has the admin pick an election by its ID and returns where it is in the list, or -1 if it doesn't exist
-int pickElection(vector<Election>& elections) {
+int pickElection(const vector<Election>& elections) {
 	listElections(elections);
 	if (elections.size() == 0) {
 		return -1;
@@ -159,7 +159,7 @@ void manageVoters(Election& election, vector<User>& voters) {
 }
 
 //prints every registered voter who can vote in this election
-void listVoters(Election& election, vector<User>& voters) {
+void listVoters(Election& election, const vector<User>& voters) {
 	int count = 0;
 
 	cout << "\n";
@@ -228,13 +228,13 @@ void setTimesForm(Election& election) {
 	time_point<system_clock> openTime, closeTime;
 
 	cout << "\n\nEnter the new times as YYYY-MM-DD HH:MM (for example 2026-12-05 09:00)\nOpening time: ";
-	if (!readDateTime(openTime)) {
+	if (!testDateTime(openTime)) {
 		cout << "\nThat is not a valid date and time.";
 		return;
 	}
 
 	cout << "Closing time: ";
-	if (!readDateTime(closeTime)) {
+	if (!testDateTime(closeTime)) {
 		cout << "\nThat is not a valid date and time.";
 		return;
 	}
@@ -255,7 +255,7 @@ void setTimesForm(Election& election) {
 }
 
 //reads a date and time typed as YYYY-MM-DD HH:MM, returns false if it isn't a real one
-bool readDateTime(time_point<system_clock>& result) {
+bool testDateTime(time_point<system_clock>& result) {
 	string text;
 	cin >> ws;
 	getline(cin, text);
@@ -280,7 +280,7 @@ bool readDateTime(time_point<system_clock>& result) {
 	return true;
 }
 
-void printDateTime(time_point<system_clock>& time) {
+void printDateTime(const time_point<system_clock>& time) {
 	//elections start without times, which is the very start of the clock
 	if (time.time_since_epoch().count() == 0) {
 		cout << "not set";

@@ -11,12 +11,12 @@ using namespace std::chrono;
 
 //constructors
 
-Election::Election(unsigned int electionID) {
+Election::Election(const unsigned int& electionID) {
 	name = "";
 	this->electionID = electionID;
 }
 
-Election::Election(string name, unsigned int electionID) {
+Election::Election(const string& name, const unsigned int& electionID) {
 	this->name = name;
 	this->electionID = electionID;
 }

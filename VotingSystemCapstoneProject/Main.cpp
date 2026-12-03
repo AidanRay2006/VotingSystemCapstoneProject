@@ -6,8 +6,8 @@
 
 using namespace std;
 
-bool isUser(unsigned int userID, vector<User>& users);
-void VoterView(unsigned int voterID, Election& test);
+bool isUser(const unsigned int& userID, const vector<User>& users);
+void VoterView(const unsigned int& voterID, Election& test);
 void AdminView(vector<Election>& elections, vector<User>& voters);
 
 int main() {
@@ -75,7 +75,7 @@ int main() {
 }
 
 //to check if a userID is registered
-bool isUser(unsigned int userID, vector<User>& users) {
+bool isUser(const unsigned int& userID, const vector<User>& users) {
 	for (auto& u : users) {
 		if (userID == u.getUserID()) {
 			return true;

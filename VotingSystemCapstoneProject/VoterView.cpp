@@ -4,7 +4,7 @@
 
 void votingForm(Election& test);
 
-void VoterView(unsigned int voterID, Election& test) {
+void VoterView(const unsigned int& voterID, Election& test) {
 	unsigned int election;
 	cout << "\n\nHere are your eligible elections:\n";
 	if (test.voterExists(voterID)) {

@@ -63,6 +63,6 @@ class Election {
 		bool voteForCandidate(const unsigned int& issueID, const unsigned int& candidateID);
 
 		//constructors
-		Election(unsigned int electionID);
-		Election(string name, unsigned int electionID);
+		Election(const unsigned int& electionID);
+		Election(const string& name, const unsigned int& electionID);
 };
