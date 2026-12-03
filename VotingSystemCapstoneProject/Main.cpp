@@ -8,7 +8,7 @@ using namespace std;
 bool isUser(unsigned int userID, vector<User>& users);
 void VoterView(unsigned int voterID, Election& test);
 void AdminView();
-void voteForm(Election& test);
+void votingForm(Election& test);
 
 int main() {
 	//an int to record the ID that the user enters
@@ -86,7 +86,7 @@ void VoterView(unsigned int voterID, Election& test) {
 		cin >> election;
 		if (election == test.getElectionID()) {
 			cout << "\nEnter the corresponding ID to vote for a candidate.\n\n";
-			voteForm(test);
+			votingForm(test);
 			test.removeVoter(voterID); //since they have already voted
 		}
 
@@ -110,7 +110,7 @@ bool isUser(unsigned int userID, vector<User>& users) {
 	return false;
 }
 
-void voteForm(Election& test) {
+void votingForm(Election& test) {
 	unsigned int vote;
 	auto& issues = test.getIssues();
 	for (int i = 0; i < issues.size(); i++) {
