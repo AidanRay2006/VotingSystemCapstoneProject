@@ -24,11 +24,14 @@
     <ClCompile Include="AdminTools.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="VoterView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="AdminView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Candidates.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Election.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -36,6 +39,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="AdminTools.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Candidate.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

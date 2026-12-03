@@ -140,8 +140,10 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="AdminTools.cpp" />
+    <ClCompile Include="AdminView.cpp" />
     <ClCompile Include="Election.cpp" />
     <ClCompile Include="Main.cpp" />
+    <ClCompile Include="VoterView.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AdminTools.h" />
