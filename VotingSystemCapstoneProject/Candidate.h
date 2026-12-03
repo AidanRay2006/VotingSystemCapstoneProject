@@ -10,13 +10,11 @@ class Candidate {
 	public:
 		//getters
 		const string& getCandidateName() const { return candidateName; }
-		unsigned int getVotes() const { return votes; }
+		// const unsigned int getVotes() const { return votes; }
 		const unsigned int getCandidateID() const { return candidateID; }
 
 		//setters
-		void setCandidateName(const string& candidateName) {
-			Candidate::candidateName = candidateName;
-		}
+		//void setCandidateName(const string& candidateName) { Candidate::candidateName = candidateName; }
 
 		//used for when a candidate is voted for
 		void incrementVotes() { ++votes; }

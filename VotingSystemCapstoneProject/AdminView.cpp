@@ -6,10 +6,16 @@
 #include <ctime>
 #include "Election.h"
 #include "User.h"
-#include "AdminTools.h"
 
+// functions from VoterView.cpp
 bool isUser(const unsigned int& userID, vector<User>& users);
 
+// functions from AdminTools.cpp
+unsigned int readNumber();
+void manageIssues(Election& election);
+void showResults(const Election& election);
+
+// functions below
 void listElections(const vector<Election>& elections);
 void createElectionForm(vector<Election>& elections);
 int pickElection(const vector<Election>& elections);
