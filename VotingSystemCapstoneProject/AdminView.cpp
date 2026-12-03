@@ -8,6 +8,21 @@
 #include "User.h"
 #include "AdminTools.h"
 
+bool isUser(unsigned int userID, vector<User>& users);
+
+void listElections(vector<Election>& elections);
+void createElectionForm(vector<Election>& elections);
+int pickElection(vector<Election>& elections);
+void manageElection(Election& election, vector<User>& voters);
+void manageVoters(Election& election, vector<User>& voters);
+void listVoters(Election& election, vector<User>& voters);
+void addVoterForm(Election& election, vector<User>& voters);
+void removeVoterForm(Election& election);
+void renameElectionForm(Election& election);
+void setTimesForm(Election& election);
+bool readDateTime(time_point<system_clock>& result);
+void printDateTime(time_point<system_clock>& time);
+
 void AdminView(vector<Election>& elections, vector<User>& voters) {
 	unsigned int choice = 0;
 

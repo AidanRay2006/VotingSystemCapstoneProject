@@ -1,10 +1,8 @@
 #include <iostream>
 #include <vector>
-#include <chrono>
-#include <sstream>
 #include "Election.h"
 
-using namespace std;
+void votingForm(Election& test);
 
 void VoterView(unsigned int voterID, Election& test) {
 	unsigned int election;
