@@ -1,4 +1,7 @@
 #include <iostream>
+#include <iomanip>
+#include <sstream>
+#include <ctime>
 #include "Candidate.h"
 #include "Election.h"
 #include "User.h"
@@ -14,6 +17,9 @@ void createElectionForm(vector<Election>& elections);
 int pickElection(vector<Election>& elections);
 void manageElection(Election& election);
 void renameElectionForm(Election& election);
+void setTimesForm(Election& election);
+bool readDateTime(time_point<system_clock>& result);
+void printDateTime(time_point<system_clock>& time);
 void voteForm(Election& test);
 
 int main() {
@@ -190,9 +196,9 @@ int pickElection(vector<Election>& elections) {
 void manageElection(Election& election) {
 	unsigned int choice = 0;
 
-	while (choice != 4) {
+	while (choice != 5) {
 		cout << "\n\nManaging " << election.getName() << "\n\n";
-		cout << "1: Issues and candidates\n2: Results\n3: Rename\n4: Back\n\nChoice: ";
+		cout << "1: Issues and candidates\n2: Results\n3: Rename\n4: Voting times\n5: Back\n\nChoice: ";
 		choice = readNumber();
 
 		if (choice == 1) {
@@ -204,7 +210,10 @@ void manageElection(Election& election) {
 		else if (choice == 3) {
 			renameElectionForm(election);
 		}
-		else if (choice != 4) {
+		else if (choice == 4) {
+			setTimesForm(election);
+		}
+		else if (choice != 5) {
 			cout << "\nThat is not a valid option.";
 		}
 	}
@@ -219,6 +228,87 @@ void renameElectionForm(Election& election) {
 
 	election.setName(name);
 	cout << "\nThe election was renamed to " << name << ".";
+}
+
+void setTimesForm(Election& election) {
+	cout << "\nOpens: ";
+	printDateTime(election.getElectionOpen());
+	cout << "\nCloses: ";
+	printDateTime(election.getElectionClose());
+
+	time_point<system_clock> openTime, closeTime;
+
+	cout << "\n\nEnter the new times as YYYY-MM-DD HH:MM (for example 2026-12-05 09:00)\nOpening time: ";
+	if (!readDateTime(openTime)) {
+		cout << "\nThat is not a valid date and time.";
+		return;
+	}
+
+	cout << "Closing time: ";
+	if (!readDateTime(closeTime)) {
+		cout << "\nThat is not a valid date and time.";
+		return;
+	}
+
+	if (closeTime <= openTime) {
+		cout << "\nThe closing time has to be after the opening time.";
+		return;
+	}
+
+	election.setElectionOpen(openTime);
+	election.setElectionClose(closeTime);
+
+	cout << "\nVoting is now open from ";
+	printDateTime(openTime);
+	cout << " to ";
+	printDateTime(closeTime);
+	cout << ".";
+}
+
+//reads a date and time typed as YYYY-MM-DD HH:MM, returns false if it isn't a real one
+bool readDateTime(time_point<system_clock>& result) {
+	string text;
+	cin >> ws;
+	getline(cin, text);
+
+	tm date = {};
+	istringstream input(text);
+	input >> get_time(&date, "%Y-%m-%d %H:%M");
+	if (input.fail()) {
+		return false;
+	}
+
+	//mktime moves impossible dates like February 30 to the next month, so compare to catch those
+	int day = date.tm_mday, month = date.tm_mon;
+	//let the computer work out daylight saving time
+	date.tm_isdst = -1;
+	time_t time = mktime(&date);
+	if (time == -1 || date.tm_mday != day || date.tm_mon != month) {
+		return false;
+	}
+
+	result = system_clock::from_time_t(time);
+	return true;
+}
+
+void printDateTime(time_point<system_clock>& time) {
+	//elections start without times, which is the very start of the clock
+	if (time.time_since_epoch().count() == 0) {
+		cout << "not set";
+		return;
+	}
+
+	time_t seconds = system_clock::to_time_t(time);
+	tm date;
+
+	//Visual Studio blocks localtime for safety, so use the safe version each system has
+#ifdef _WIN32
+	localtime_s(&date, &seconds);
+#else
+	localtime_r(&seconds, &date);
+#endif
+
+	cout << put_time(&date, "%Y-%m-%d %H:%M");
 }
 
 //to check if a userID is registered
