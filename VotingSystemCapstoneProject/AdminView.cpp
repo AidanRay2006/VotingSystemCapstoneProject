@@ -65,6 +65,7 @@ void listElections(const vector<Election>& elections) {
 	}
 
 	cout << "\n";
+	cout << "Elections: \n";
 	for (auto& e : elections) {
 		cout << e.getElectionID() << ": " << e.getName() << "\n";
 	}
