@@ -249,14 +249,26 @@ bool candidateIDTaken(const Election& election, const unsigned int& candidateID)
 
 //reads a number and returns 0 if the admin typed something that isn't one
 unsigned int readNumber() {
-	unsigned int number;
+	string text;
 
-	if (!(cin >> number)) {
-		//clear the error so cin keeps working, and throw away what was typed
-		cin.clear();
-		cin.ignore(1000, '\n');
-		return 0;
+	//skip leftover newlines, then read the whole line so nothing extra is left for the next prompt
+	cin >> ws;
+	getline(cin, text);
+
+	//ignore spaces typed after the number
+	while (text.size() > 0 && (text.back() == ' ' || text.back() == '\t' || text.back() == '\r')) {
+		text.pop_back();
 	}
 
-	return number;
+	//only accept digits, and at most 9 of them so the number fits in an unsigned int
+	if (text.size() == 0 || text.size() > 9) {
+		return 0;
+	}
+	for (char c : text) {
+		if (c < '0' || c > '9') {
+			return 0;
+		}
+	}
+
+	return stoul(text);
 }
