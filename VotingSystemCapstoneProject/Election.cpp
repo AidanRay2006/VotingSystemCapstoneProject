@@ -99,10 +99,8 @@ void Election::addIssue(const string& name) {
 }
 
 void Election::addVoter(const unsigned int& voterID) {
-	//add the new voterID to the list of voters
-	voters.push_back(voterID);
-	//sort the list for easier lookup
-	sort(voters.begin(), voters.end());
+	//the list is already sorted, so insert the new voterID where it belongs instead of sorting the whole list again
+	voters.insert(lower_bound(voters.begin(), voters.end(), voterID), voterID);
 }
 
 void Election::addCandidateToIssue(const unsigned int& issueID, const Candidate& candidate) {
@@ -122,9 +120,11 @@ void Election::removeIssue(const unsigned int& issueID) {
 }
 
 void Election::removeVoter(const unsigned int& voterID) {
-    voters.erase(
-        remove(voters.begin(), voters.end(), voterID),
-        voters.end());
+	//the list is sorted, so find the voterID with a binary search instead of checking every voter
+	auto it = lower_bound(voters.begin(), voters.end(), voterID);
+	if (it != voters.end() && *it == voterID) {
+		voters.erase(it);
+	}
 }
 
 void Election::removeCandidateFromIssue(const unsigned int& issueID, const unsigned int& candidateID) {
