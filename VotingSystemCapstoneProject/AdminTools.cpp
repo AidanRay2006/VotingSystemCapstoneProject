@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <cstdlib>
 #include "Election.h"
 using namespace std;
 
@@ -254,6 +255,12 @@ unsigned int readNumber() {
 	//skip leftover newlines, then read the whole line so nothing extra is left for the next prompt
 	cin >> ws;
 	getline(cin, text);
+
+	//if input has ended (Ctrl+D or Ctrl+Z) nothing more can ever be typed, so close instead of looping forever
+	if (!cin) {
+		cout << "\n\nNo more input, closing the program.\n";
+		exit(0);
+	}
 
 	//ignore spaces typed after the number
 	while (text.size() > 0 && (text.back() == ' ' || text.back() == '\t' || text.back() == '\r')) {
