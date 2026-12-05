@@ -4,6 +4,7 @@
 #include <iomanip>
 #include <sstream>
 #include <ctime>
+#include <regex>
 #include "Election.h"
 #include "User.h"
 
@@ -267,6 +268,11 @@ bool testDateTime(time_point<system_clock>& result) {
 	cin >> ws;
 	getline(cin, text);
 
+	//get_time can accept a date with the time missing or extra characters after it, so check the whole format first
+	if (!regex_match(text, regex("\\d{4}-\\d{2}-\\d{2} \\d{1,2}:\\d{2}\\s*"))) {
+		return false;
+	}
+
 	tm date = {};
 	istringstream input(text);
 	input >> get_time(&date, "%Y-%m-%d %H:%M");
@@ -274,12 +280,13 @@ bool testDateTime(time_point<system_clock>& result) {
 		return false;
 	}
 
-	//mktime moves impossible dates like February 30 to the next month, so compare to catch those
-	int day = date.tm_mday, month = date.tm_mon;
+	//mktime moves impossible dates like February 30 to the next month, and times skipped by daylight saving
+	//like 2:30 on the day clocks spring forward to the next hour, so compare to catch those
+	int day = date.tm_mday, month = date.tm_mon, hour = date.tm_hour, minute = date.tm_min;
 	//let the computer work out daylight saving time
 	date.tm_isdst = -1;
 	time_t time = mktime(&date);
-	if (time == -1 || date.tm_mday != day || date.tm_mon != month) {
+	if (time == -1 || date.tm_mday != day || date.tm_mon != month || date.tm_hour != hour || date.tm_min != minute) {
 		return false;
 	}
 
